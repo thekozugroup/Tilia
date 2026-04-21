@@ -1,0 +1,50 @@
+# Android
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+**/build/
+/captures
+.externalNativeBuild
+.cxx
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+bin/
+gen/
+out/
+release/
+
+# Android resources
+/app/release/
+/app/src/main/jniLibs/
+app/src/main/assets/rust/
+
+# Keystores & secrets
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+google-services.json
+
+# Rust
+/rust-core/target/
+**/target/
+Cargo.lock
+*.rs.bk
+
+# Misc
+*.log
+.env
+.env.local
+*.tmp
+*.swp
+.vscode/
+.fleet/
+
+# Gradle wrapper jar is committed; exclude everything else
+!gradle-wrapper.jar

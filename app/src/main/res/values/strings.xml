@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Paion</string>
+    <string name="app_tagline">Health insights, beautifully explained.</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_trends">Trends</string>
+    <string name="nav_insights">Insights</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_title">Welcome to Paion</string>
+    <string name="onboarding_welcome_body">Connect Health Connect to unlock personalized insights from your daily biometrics.</string>
+    <string name="onboarding_connect_health">Connect Health Connect</string>
+
+    <!-- Health Connect rationale -->
+    <string name="health_permissions_rationale">Paion reads your health data to surface trends, detect patterns, and generate weekly insights. Data stays on-device unless you opt into sync.</string>
+</resources>

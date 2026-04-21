@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Declares the Health Connect data types Paion requests.
+  Referenced by AndroidManifest via <meta-data android:name="health_permissions"/>.
+-->
+<health-permissions xmlns:android="http://schemas.android.com/apk/res/android">
+    <permission android:name="android.permission.health.READ_STEPS" />
+    <permission android:name="android.permission.health.READ_HEART_RATE" />
+    <permission android:name="android.permission.health.READ_SLEEP" />
+    <permission android:name="android.permission.health.READ_EXERCISE" />
+    <permission android:name="android.permission.health.READ_WEIGHT" />
+    <permission android:name="android.permission.health.READ_HYDRATION" />
+    <permission android:name="android.permission.health.READ_BLOOD_PRESSURE" />
+    <permission android:name="android.permission.health.READ_ACTIVE_CALORIES_BURNED" />
+    <permission android:name="android.permission.health.READ_TOTAL_CALORIES_BURNED" />
+    <permission android:name="android.permission.health.READ_OXYGEN_SATURATION" />
+    <permission android:name="android.permission.health.READ_RESTING_HEART_RATE" />
+    <permission android:name="android.permission.health.READ_VO2_MAX" />
+    <permission android:name="android.permission.health.READ_BODY_FAT" />
+    <permission android:name="android.permission.health.READ_BODY_TEMPERATURE" />
+    <permission android:name="android.permission.health.READ_DISTANCE" />
+    <permission android:name="android.permission.health.READ_RESPIRATORY_RATE" />
+    <permission android:name="android.permission.health.READ_HEART_RATE_VARIABILITY" />
+    <permission android:name="android.permission.health.READ_LEAN_BODY_MASS" />
+</health-permissions>
