@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Paion</string>
+    <string name="app_name">Tilia</string>
     <string name="app_tagline">Health insights, beautifully explained.</string>
 
     <!-- Navigation -->

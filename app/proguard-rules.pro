@@ -11,11 +11,11 @@
 
 # Kotlinx Serialization
 -keepattributes RuntimeVisibleAnnotations, AnnotationDefault
--keep,includedescriptorclasses class com.paion.health.**$$serializer { *; }
--keepclassmembers class com.paion.health.** {
+-keep,includedescriptorclasses class com.kozudigital.tilia.**$$serializer { *; }
+-keepclassmembers class com.kozudigital.tilia.** {
     *** Companion;
 }
--keepclasseswithmembers class com.paion.health.** {
+-keepclasseswithmembers class com.kozudigital.tilia.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
 
@@ -46,4 +46,4 @@
 -keepclasseswithmembernames class * {
     native <methods>;
 }
--keep class com.paion.health.rust.** { *; }
+-keep class com.kozudigital.tilia.rust.** { *; }

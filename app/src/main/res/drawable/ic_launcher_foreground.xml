@@ -1,16 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Paion launcher mark. 5 white circles forming a plus-cross pattern,
+    converted from the Apple Icon Composer source (Frame 2.svg, 57x50 viewBox)
+    into the Android adaptive-icon 108x108 canvas.
+
+    Scale is intentionally tuned to 0.85x (art width ~48 on 108 canvas, ~45%)
+    so the mark sits inside the 108-dp canvas at roughly the same visual
+    weight as the Fitbit / Google launcher icons — not filling the safe zone
+    edge-to-edge, which looked oversized on the Pixel launcher.
+
+    Original viewBox circles (after un-rotating the 90 degree SVG transforms):
+        left   : cx=6.25   cy=25    r=6.25
+        top    : cx=26     cy=6.25  r=6.25
+        center : cx=26     cy=25    r=7.5
+        bottom : cx=26     cy=43.75 r=6.25
+        right  : cx=48.25  cy=25    r=8.75
+
+    Each circle is drawn as two semicircular arcs so the same drawable also
+    works as the monochrome (themed-icon) source on Android 13+.
+-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+
+    <!-- left -->
     <path
-        android:fillColor="#00B8A9"
-        android:pathData="M54,28 C41,28 31,38 31,51 C31,60 37,68 45,71 L45,80 L50,80 L50,85 L58,85 L58,80 L63,80 L63,71 C71,68 77,60 77,51 C77,38 67,28 54,28 Z M54,60 C49,60 45,56 45,51 C45,46 49,42 54,42 C59,42 63,46 63,51 C63,56 59,60 54,60 Z"/>
+        android:fillColor="#FFFFFF"
+        android:pathData="M29.78,54.00 a5.31,5.31 0 1,0 10.62,0 a5.31,5.31 0 1,0 -10.62,0 Z" />
+    <!-- top -->
     <path
-        android:fillColor="#FF6B6B"
-        android:pathData="M54,44 L54,58 M47,51 L61,51"
-        android:strokeWidth="3"
-        android:strokeColor="#FF6B6B"
-        android:strokeLineCap="round"/>
+        android:fillColor="#FFFFFF"
+        android:pathData="M46.58,38.06 a5.31,5.31 0 1,0 10.62,0 a5.31,5.31 0 1,0 -10.62,0 Z" />
+    <!-- center (slightly larger) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M45.51,54.00 a6.38,6.38 0 1,0 12.76,0 a6.38,6.38 0 1,0 -12.76,0 Z" />
+    <!-- bottom -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M46.58,69.94 a5.31,5.31 0 1,0 10.62,0 a5.31,5.31 0 1,0 -10.62,0 Z" />
+    <!-- right (largest) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M63.34,54.00 a7.44,7.44 0 1,0 14.88,0 a7.44,7.44 0 1,0 -14.88,0 Z" />
 </vector>

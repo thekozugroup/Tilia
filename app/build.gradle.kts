@@ -1,4 +1,6 @@
 import org.gradle.api.tasks.Exec
+import java.util.Properties
+import java.io.FileInputStream
 
 plugins {
     alias(libs.plugins.android.application)
@@ -10,14 +12,14 @@ plugins {
 }
 
 android {
-    namespace = "com.paion.health"
+    namespace = "com.kozudigital.tilia"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.paion.health"
+        applicationId = "com.kozudigital.tilia"
         minSdk = 29
         targetSdk = 35
-        versionCode = 1
+        versionCode = 2
         versionName = "0.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -25,6 +27,28 @@ android {
 
         ndk {
             abiFilters += listOf("arm64-v8a", "x86_64")
+        }
+    }
+
+    // Upload keystore for Play Console. Loaded from keystore.properties at
+    // the project root — that file is gitignored and holds the store/key
+    // password for paion-upload.jks (also gitignored). CI should inject the
+    // same properties via env and regenerate keystore.properties on each
+    // build; the keystore itself is checked into the secret store only.
+    val keystorePropsFile = rootProject.file("keystore.properties")
+    val signingAvailable = keystorePropsFile.exists()
+    val keystoreProps = Properties().apply {
+        if (signingAvailable) FileInputStream(keystorePropsFile).use { load(it) }
+    }
+
+    signingConfigs {
+        if (signingAvailable) {
+            create("release") {
+                storeFile = rootProject.file(keystoreProps.getProperty("storeFile"))
+                storePassword = keystoreProps.getProperty("storePassword")
+                keyAlias = keystoreProps.getProperty("keyAlias")
+                keyPassword = keystoreProps.getProperty("keyPassword")
+            }
         }
     }
 
@@ -36,6 +60,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            if (signingAvailable) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
         debug {
             isMinifyEnabled = false
@@ -54,7 +81,12 @@ android {
             "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api",
             "-opt-in=androidx.compose.material3.ExperimentalMaterial3ExpressiveApi",
             "-opt-in=androidx.compose.animation.ExperimentalAnimationApi",
-            "-opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi"
+            "-opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi",
+            // ML Kit GenAI Prompt 1.0.0-beta2 ships with Kotlin 2.2 metadata.
+            // Project is on Kotlin 2.0.21; skip the version check so KSP and
+            // the compiler can consume the library's public API (data classes
+            // + suspend functions). Remove once project moves to Kotlin 2.2+.
+            "-Xskip-metadata-version-check",
         )
     }
 
@@ -154,6 +186,11 @@ dependencies {
     implementation(platform(libs.okhttp.bom))
     implementation(libs.okhttp.core)
     implementation(libs.okhttp.logging)
+
+    // On-device Gemini Nano via ML Kit GenAI Prompt API.
+    // Backed by AICore on Pixel 8/9/10. Wrapped behind OnDeviceInsightEngine
+    // so the insight layer can pick cloud vs. on-device per AiConfig.backend.
+    implementation("com.google.mlkit:genai-prompt:1.0.0-beta2")
 
     // Coroutines & Serialization
     implementation(libs.kotlinx.coroutines.core)

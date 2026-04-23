@@ -5,6 +5,10 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Required for configurable nav-switch haptics (Haptics.kt). Without
+         this, tapping Trends/Insights crashes with a SecurityException when
+         the tab-switch vibration fires. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
 
     <!-- Health Connect permissions -->
     <uses-permission android:name="android.permission.health.READ_STEPS" />
@@ -31,7 +35,7 @@
     </queries>
 
     <application
-        android:name=".PaionApp"
+        android:name=".TiliaApp"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="false"
@@ -72,5 +76,19 @@
                 <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
             </intent-filter>
         </activity-alias>
+
+        <!-- TiliaApp implements WorkManager Configuration.Provider, so we
+             must remove the default androidx.startup initializer that would
+             otherwise pre-initialize WorkManager with its own Configuration.
+             Required for release lint (RemoveWorkManagerInitializer). -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+        </provider>
     </application>
 </manifest>
